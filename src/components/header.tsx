@@ -22,7 +22,6 @@ export function Header() {
     setIsClient(true);
   }, []);
 
-  // This function ensures the server and initial client render are identical.
   const renderContent = () => {
     const containerClasses = "flex flex-1 items-center justify-end gap-4";
 
@@ -39,9 +38,6 @@ export function Header() {
       // Mobile navigation
       return (
         <div className={containerClasses}>
-          <Button asChild>
-            <Link href="/admissions">Apply Now</Link>
-          </Button>
           <Sheet open={isSheetOpen} onOpenChange={setSheetOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon">
@@ -71,7 +67,10 @@ export function Header() {
                     </Link>
                   ))}
                 </nav>
-                <div className="mt-auto border-t p-6">
+                <div className="mt-auto flex flex-col gap-4 border-t p-6">
+                   <Button asChild className="w-full" onClick={() => setSheetOpen(false)}>
+                    <Link href="/admissions">Apply Now</Link>
+                  </Button>
                   <Button asChild className="w-full" variant="outline" onClick={() => setSheetOpen(false)}>
                     <Link href="/login">Student Login</Link>
                   </Button>
