@@ -7,7 +7,7 @@ export function Hero() {
   const heroImage = PlaceHolderImages.find((img) => img.id === 'hero-home');
 
   return (
-    <section className="relative h-[70vh] w-full text-white">
+    <section className="relative w-full text-white">
       <div className="absolute inset-0 z-0">
         {heroImage && (
           <Image
@@ -22,13 +22,13 @@ export function Hero() {
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent"></div>
         <div className="absolute inset-0 bg-primary/40"></div>
       </div>
-      <div className="container relative z-10 flex h-full max-w-7xl flex-col items-center justify-center text-center">
-        <h1 className="font-headline text-4xl font-bold leading-tight md:text-6xl lg:text-7xl">
+      <div className="container relative z-10 mx-auto flex min-h-[60vh] max-w-7xl flex-col items-center justify-center px-4 py-16 text-center md:min-h-[70vh]">
+        <h1 className="font-headline text-4xl font-bold leading-tight sm:text-5xl md:text-6xl lg:text-7xl">
           Advance Your Career with
           <br />
           <span className="text-accent">Affordable</span> Global Education
         </h1>
-        <p className="mt-6 max-w-2xl text-lg text-gray-200 md:text-xl">
+        <p className="mt-6 max-w-3xl text-base text-gray-200 md:text-lg lg:text-xl">
           Join a diverse community of learners from around the world and unlock
           your potential with our internationally recognized programs.
         </p>
