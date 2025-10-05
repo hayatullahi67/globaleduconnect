@@ -22,24 +22,23 @@ export function Header() {
     setIsClient(true);
   }, []);
 
+  // This function ensures the server and initial client render are identical.
   const renderContent = () => {
-    // Until the component has mounted, isClient will be false.
-    // This block will be rendered on the server AND on the initial client render,
-    // ensuring they are identical.
+    const containerClasses = "flex flex-1 items-center justify-end gap-4";
+
     if (!isClient) {
       return (
-        <div className="flex items-center gap-4">
+        <div className={containerClasses}>
           <div className="h-9 w-24 animate-pulse rounded-md bg-muted"></div>
           <div className="h-9 w-24 animate-pulse rounded-md bg-muted"></div>
         </div>
       );
     }
-
-    // After mounting, we can safely check if we are on a mobile device.
+    
     if (isMobile) {
       // Mobile navigation
       return (
-        <>
+        <div className={containerClasses}>
           <Button asChild>
             <Link href="/admissions">Apply Now</Link>
           </Button>
@@ -80,14 +79,14 @@ export function Header() {
               </div>
             </SheetContent>
           </Sheet>
-        </>
+        </div>
       );
     }
     
     // Desktop navigation
     return (
-      <>
-        <nav className="flex items-center space-x-6 text-sm font-medium">
+      <div className={containerClasses}>
+        <nav className="hidden items-center space-x-6 text-sm font-medium md:flex">
           {navLinks.map((link) => (
             <Link
               key={link.name}
@@ -109,7 +108,7 @@ export function Header() {
               <Link href="/admissions">Apply Now</Link>
             </Button>
         </div>
-      </>
+      </div>
     );
   };
 
@@ -119,9 +118,7 @@ export function Header() {
         <Link href="/" className="mr-6 flex items-center space-x-2">
           <Logo className="h-6" />
         </Link>
-        <div className="flex flex-1 items-center justify-end gap-4">
-          {renderContent()}
-        </div>
+        {renderContent()}
       </div>
     </header>
   );
