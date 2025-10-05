@@ -31,37 +31,20 @@ export function Header() {
         </Link>
 
         <div className="flex flex-1 items-center justify-end gap-4">
-          {isClient && !isMobile ? (
+          {!isClient ? (
+             // Server-side rendering and initial client render placeholder
+            <div className="flex items-center gap-4">
+              <div className="hidden h-9 w-24 animate-pulse rounded-md bg-muted md:inline-flex"></div>
+              <div className="h-9 w-24 animate-pulse rounded-md bg-muted"></div>
+              <div className="h-10 w-10 animate-pulse rounded-md bg-muted md:hidden"></div>
+            </div>
+          ) : isMobile ? (
+            // Mobile navigation
             <>
-              <nav className="flex items-center space-x-6 text-sm font-medium">
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.name}
-                    href={link.href}
-                    className={cn(
-                      'transition-colors hover:text-primary',
-                      pathname === link.href ? 'text-primary' : 'text-foreground/60'
-                    )}
-                  >
-                    {link.name}
-                  </Link>
-                ))}
-              </nav>
-              <div className="flex items-center gap-4">
-                 <Button asChild variant="outline">
-                    <Link href="/login">Student Login</Link>
-                  </Button>
-                  <Button asChild>
-                    <Link href="/admissions">Apply Now</Link>
-                  </Button>
-              </div>
-            </>
-          ) : isClient ? (
-              <>
-                 <Button asChild>
-                  <Link href="/admissions">Apply Now</Link>
-                </Button>
-                <Sheet open={isSheetOpen} onOpenChange={setSheetOpen}>
+              <Button asChild>
+                <Link href="/admissions">Apply Now</Link>
+              </Button>
+              <Sheet open={isSheetOpen} onOpenChange={setSheetOpen}>
                 <SheetTrigger asChild>
                   <Button variant="ghost" size="icon">
                     <Menu className="h-6 w-6" />
@@ -98,17 +81,33 @@ export function Header() {
                   </div>
                 </SheetContent>
               </Sheet>
-              </>
+            </>
           ) : (
-            // Render placeholders on the server and during initial client render
-            <div className="flex items-center gap-4">
-                <Button asChild>
-                  <Link href="/admissions">Apply Now</Link>
-                </Button>
-                <Button variant="ghost" size="icon">
-                  <Menu className="h-6 w-6" />
-                </Button>
-            </div>
+             // Desktop navigation
+            <>
+              <nav className="flex items-center space-x-6 text-sm font-medium">
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.name}
+                    href={link.href}
+                    className={cn(
+                      'transition-colors hover:text-primary',
+                      pathname === link.href ? 'text-primary' : 'text-foreground/60'
+                    )}
+                  >
+                    {link.name}
+                  </Link>
+                ))}
+              </nav>
+              <div className="flex items-center gap-4">
+                 <Button asChild variant="outline">
+                    <Link href="/login">Student Login</Link>
+                  </Button>
+                  <Button asChild>
+                    <Link href="/admissions">Apply Now</Link>
+                  </Button>
+              </div>
+            </>
           )}
         </div>
       </div>
