@@ -85,7 +85,7 @@ export function Header() {
           ) : (
              // Desktop navigation
             <>
-              <nav className="flex items-center space-x-6 text-sm font-medium">
+              <nav className="hidden items-center space-x-6 text-sm font-medium md:flex">
                 {navLinks.map((link) => (
                   <Link
                     key={link.name}
