@@ -29,7 +29,7 @@ export function Header() {
           <Logo className="h-6" />
         </Link>
 
-        {isClient && !isMobile && (
+        {isClient && !isMobile ? (
            <nav className="hidden items-center space-x-6 text-sm font-medium md:flex">
             {navLinks.map((link) => (
               <Link
@@ -44,7 +44,7 @@ export function Header() {
               </Link>
             ))}
           </nav>
-        )}
+        ) : <div className="flex-1" /> /* Empty div to push buttons to the right */}
 
         <div className="flex items-center gap-4">
           {isClient && !isMobile ? (
