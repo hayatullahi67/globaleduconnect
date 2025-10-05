@@ -18,13 +18,17 @@ export function Header() {
   const isMobile = useIsMobile();
   const [isClient, setIsClient] = useState(false);
 
+  // This is the key change: we set isClient to true only after the component has mounted.
   useEffect(() => {
     setIsClient(true);
   }, []);
 
+  // This function will now contain all the rendering logic.
   const renderContent = () => {
+    // Until the component has mounted, isClient will be false.
+    // This block will be rendered on the server AND on the initial client render,
+    // ensuring they are identical.
     if (!isClient) {
-      // Render a simple, consistent placeholder on the server and on initial client render
       return (
         <div className="flex items-center gap-4">
           <div className="h-9 w-24 animate-pulse rounded-md bg-muted"></div>
@@ -33,6 +37,7 @@ export function Header() {
       );
     }
 
+    // After mounting, we can safely check if we are on a mobile device.
     if (isMobile) {
       // Mobile navigation
       return (
@@ -84,7 +89,7 @@ export function Header() {
     // Desktop navigation
     return (
       <>
-        <nav className="hidden items-center space-x-6 text-sm font-medium md:flex">
+        <nav className="flex items-center space-x-6 text-sm font-medium">
           {navLinks.map((link) => (
             <Link
               key={link.name}
