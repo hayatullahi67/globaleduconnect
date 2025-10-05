@@ -21,7 +21,7 @@ export function Header() {
         <Link href="/" className="mr-6 flex items-center space-x-2">
           <Logo className="h-6" />
         </Link>
-        <nav className="hidden items-center space-x-6 text-sm font-medium md:flex">
+        <nav className="hidden items-center space-x-6 text-sm font-medium lg:flex">
           {navLinks.map((link) => (
             <Link
               key={link.name}
@@ -43,7 +43,7 @@ export function Header() {
             <Link href="/admissions">Apply Now</Link>
           </Button>
           <Sheet open={isSheetOpen} onOpenChange={setSheetOpen}>
-            <SheetTrigger asChild className="md:hidden">
+            <SheetTrigger asChild className="lg:hidden">
               <Button variant="ghost" size="icon">
                 <Menu className="h-6 w-6" />
                 <span className="sr-only">Open Menu</span>
