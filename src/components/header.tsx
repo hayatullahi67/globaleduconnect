@@ -24,12 +24,11 @@ export function Header() {
 
   const renderContent = () => {
     if (!isClient) {
-      // Server-side rendering and initial client render placeholder
+      // Render a simple, consistent placeholder on the server and on initial client render
       return (
         <div className="flex items-center gap-4">
-          <div className="hidden h-9 w-24 animate-pulse rounded-md bg-muted md:inline-flex"></div>
           <div className="h-9 w-24 animate-pulse rounded-md bg-muted"></div>
-          <div className="h-10 w-10 animate-pulse rounded-md bg-muted md:hidden"></div>
+          <div className="h-9 w-24 animate-pulse rounded-md bg-muted"></div>
         </div>
       );
     }
