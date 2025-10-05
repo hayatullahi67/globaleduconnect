@@ -18,12 +18,10 @@ export function Header() {
   const isMobile = useIsMobile();
   const [isClient, setIsClient] = useState(false);
 
-  // This is the key change: we set isClient to true only after the component has mounted.
   useEffect(() => {
     setIsClient(true);
   }, []);
 
-  // This function will now contain all the rendering logic.
   const renderContent = () => {
     // Until the component has mounted, isClient will be false.
     // This block will be rendered on the server AND on the initial client render,
