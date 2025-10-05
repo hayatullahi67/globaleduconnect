@@ -1,8 +1,9 @@
+
 'use client';
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { useState, useEffect } from 'react';
 
 import { navLinks } from '@/lib/data';
@@ -29,35 +30,33 @@ export function Header() {
           <Logo className="h-6" />
         </Link>
 
-        {isClient && !isMobile ? (
-           <nav className="hidden items-center space-x-6 text-sm font-medium md:flex">
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                className={cn(
-                  'transition-colors hover:text-primary',
-                  pathname === link.href ? 'text-primary' : 'text-foreground/60'
-                )}
-              >
-                {link.name}
-              </Link>
-            ))}
-          </nav>
-        ) : <div className="flex-1" /> /* Empty div to push buttons to the right */}
-
-        <div className="flex items-center gap-4">
+        <div className="flex flex-1 items-center justify-end gap-4">
           {isClient && !isMobile ? (
             <>
-              <Button asChild className="hidden md:inline-flex" variant="outline">
-                <Link href="/login">Student Login</Link>
-              </Button>
-              <Button asChild>
-                <Link href="/admissions">Apply Now</Link>
-              </Button>
+              <nav className="flex items-center space-x-6 text-sm font-medium">
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.name}
+                    href={link.href}
+                    className={cn(
+                      'transition-colors hover:text-primary',
+                      pathname === link.href ? 'text-primary' : 'text-foreground/60'
+                    )}
+                  >
+                    {link.name}
+                  </Link>
+                ))}
+              </nav>
+              <div className="flex items-center gap-4">
+                 <Button asChild variant="outline">
+                    <Link href="/login">Student Login</Link>
+                  </Button>
+                  <Button asChild>
+                    <Link href="/admissions">Apply Now</Link>
+                  </Button>
+              </div>
             </>
-          ) : (
-             isClient && (
+          ) : isClient ? (
               <>
                  <Button asChild>
                   <Link href="/admissions">Apply Now</Link>
@@ -100,7 +99,16 @@ export function Header() {
                 </SheetContent>
               </Sheet>
               </>
-             )
+          ) : (
+            // Render placeholders on the server and during initial client render
+            <div className="flex items-center gap-4">
+                <Button asChild>
+                  <Link href="/admissions">Apply Now</Link>
+                </Button>
+                <Button variant="ghost" size="icon">
+                  <Menu className="h-6 w-6" />
+                </Button>
+            </div>
           )}
         </div>
       </div>
