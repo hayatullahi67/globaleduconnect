@@ -16,13 +16,22 @@ import {
 export type NavLink = {
   name: string;
   href: string;
+  subLinks?: NavLink[];
 };
 
 export const navLinks: NavLink[] = [
   { name: 'Home', href: '/' },
   { name: 'Programmes', href: '/programs' },
   { name: 'Admissions', href: '/admissions' },
-  { name: 'About', href: '/about' },
+  {
+    name: 'About',
+    href: '/about',
+    subLinks: [
+      { name: 'Leadership & Faculty', href: '/about/leadership' },
+      { name: 'Accreditation & Partnerships', href: '/about/accreditation' },
+      { name: 'Newsroom & Careers', href: '/about/newsroom' },
+    ],
+  },
   { name: 'Student Life', href: '/student-life' },
   { name: 'Events', href: '/events' },
   { name: 'Contact', href: '/contact' },

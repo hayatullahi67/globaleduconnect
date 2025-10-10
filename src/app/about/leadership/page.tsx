@@ -1,0 +1,91 @@
+import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+    title: 'Leadership & Faculty | AIMS Qualifications',
+    description: 'Meet the experienced leadership team and world-class faculty at AIMS Qualifications.',
+};
+
+const leadershipTeam = [
+  { name: 'Dr. Evelyn Reed', role: 'President & CEO', imageId: 'testimonial-1' },
+  { name: 'Prof. David Chen', role: 'Provost & Chief Academic Officer', imageId: 'testimonial-2' },
+  { name: 'Ms. Fatima Hassan', role: 'Chief Operating Officer', imageId: 'testimonial-3' },
+];
+
+export default function LeadershipPage() {
+  return (
+    <div className="bg-background">
+      <div className="relative h-64 w-full bg-primary">
+        <div className="container relative z-10 flex h-full max-w-7xl items-center justify-center">
+          <h1 className="font-headline text-4xl font-bold text-white md:text-6xl">
+            Leadership & Faculty
+          </h1>
+        </div>
+      </div>
+
+      <div className="container mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <section>
+          <div className="text-center">
+            <h2 className="font-headline text-3xl font-bold text-primary">
+              Our Leadership Team
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
+              Guiding our institution with vision and dedication to academic excellence.
+            </p>
+          </div>
+          <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {leadershipTeam.map((member) => {
+              const image = PlaceHolderImages.find(p => p.id === member.imageId);
+              return (
+                <Card key={member.name} className="text-center">
+                  <CardHeader>
+                    {image && (
+                      <div className="relative mx-auto h-32 w-32">
+                        <Image
+                          src={image.imageUrl}
+                          alt={member.name}
+                          fill
+                          className="rounded-full object-cover"
+                        />
+                      </div>
+                    )}
+                  </CardHeader>
+                  <CardContent>
+                    <CardTitle className="font-headline text-xl">{member.name}</CardTitle>
+                    <p className="text-muted-foreground">{member.role}</p>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+        </section>
+
+        <section className="mt-24">
+          <div className="text-center">
+            <h2 className="font-headline text-3xl font-bold text-primary">
+              Our World-Class Faculty
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
+              Learn from a global network of industry experts and respected academics.
+            </p>
+          </div>
+            <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+                {[...Array(8)].map((_, i) => (
+                    <Card key={i}>
+                        <CardHeader>
+                            <div className="mx-auto h-24 w-24 rounded-full bg-muted animate-pulse" />
+                        </CardHeader>
+                         <CardContent className="text-center">
+                            <div className="h-5 w-3/4 mx-auto bg-muted rounded animate-pulse" />
+                            <div className="h-4 w-1/2 mx-auto mt-2 bg-muted rounded animate-pulse" />
+                        </CardContent>
+                    </Card>
+                ))}
+            </div>
+        </section>
+      </div>
+    </div>
+  );
+}

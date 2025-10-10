@@ -2,15 +2,32 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu } from 'lucide-react';
+import { Menu, ChevronDown, X } from 'lucide-react';
 import { useState, useEffect } from 'react';
 
 import { navLinks } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/logo';
-import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet';
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from '@/components/ui/sheet';
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from '@/components/ui/collapsible';
 import { useIsMobile } from '@/hooks/use-mobile';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 
 export function Header() {
   const pathname = usePathname();
@@ -22,85 +39,120 @@ export function Header() {
     setIsClient(true);
   }, []);
 
+  const NavContent = ({ isMobile = false }) => (
+    <>
+      {navLinks.map((link) =>
+        link.subLinks && !isMobile ? (
+          <DropdownMenu key={link.name}>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="ghost"
+                className={cn(
+                  'transition-colors hover:text-primary',
+                  pathname.startsWith(link.href)
+                    ? 'text-primary'
+                    : 'text-foreground/60'
+                )}
+              >
+                {link.name}
+                <ChevronDown className="ml-2 h-4 w-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              {link.subLinks.map((subLink) => (
+                <DropdownMenuItem key={subLink.name} asChild>
+                  <Link href={subLink.href}>{subLink.name}</Link>
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        ) : link.subLinks && isMobile ? (
+          <Collapsible key={link.name} className="w-full">
+            <CollapsibleTrigger className="flex w-full items-center justify-between rounded-md py-2 text-lg font-medium">
+              {link.name}
+              <ChevronDown className="h-5 w-5" />
+            </CollapsibleTrigger>
+            <CollapsibleContent className="pl-4">
+              {link.subLinks.map((subLink) => (
+                <Link
+                  key={subLink.name}
+                  href={subLink.href}
+                  onClick={() => setSheetOpen(false)}
+                  className="block py-2 text-base text-foreground/80"
+                >
+                  {subLink.name}
+                </Link>
+              ))}
+            </CollapsibleContent>
+          </Collapsible>
+        ) : (
+          <Link
+            key={link.name}
+            href={link.href}
+            onClick={() => isMobile && setSheetOpen(false)}
+            className={cn(
+              'transition-colors hover:text-primary',
+              isMobile
+                ? 'block w-full rounded-md py-2 text-lg font-medium'
+                : 'text-sm font-medium',
+              pathname === link.href ? 'text-primary' : 'text-foreground/80'
+            )}
+          >
+            {link.name}
+          </Link>
+        )
+      )}
+    </>
+  );
+
   const DesktopNav = () => (
-    <nav className="flex items-center space-x-6 text-sm font-medium">
-      {navLinks.map((link) => (
-        <Link
-          key={link.name}
-          href={link.href}
-          className={cn(
-            'transition-colors hover:text-primary',
-            pathname === link.href ? 'text-primary' : 'text-foreground/60'
-          )}
-        >
-          {link.name}
-        </Link>
-      ))}
+    <nav className="hidden items-center gap-2 text-sm font-medium md:flex">
+      <NavContent />
     </nav>
   );
 
-  const DesktopActions = () => (
-     <div className="flex items-center gap-4">
-        <Button asChild variant="outline">
-          <Link href="/login">Student Login</Link>
-        </Button>
-        <Button asChild>
-          <Link href="/admissions">Apply Now</Link>
-        </Button>
-      </div>
-  );
-
   const MobileNav = () => (
-    <div className="flex flex-1 items-center justify-end">
-      <Sheet open={isSheetOpen} onOpenChange={setSheetOpen}>
-        <SheetTrigger asChild>
-          <Button variant="ghost" size="icon">
-            <Menu className="h-6 w-6" />
-            <span className="sr-only">Open Menu</span>
-          </Button>
-        </SheetTrigger>
-        <SheetContent side="left" className="w-full max-w-xs pr-0">
-          <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
-          <div className="flex h-full flex-col">
-            <div className="flex items-center justify-between border-b px-6 py-4">
-              <Logo />
-            </div>
-            <nav className="flex flex-col gap-4 p-6">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setSheetOpen(false)}
-                  className={cn(
-                    'text-lg font-medium transition-colors hover:text-primary',
-                    pathname === link.href
-                      ? 'text-primary'
-                      : 'text-foreground/80'
-                  )}
-                >
-                  {link.name}
-                </Link>
-              ))}
-            </nav>
-            <div className="mt-auto flex flex-col gap-4 border-t p-6">
-               <Button asChild className="w-full" onClick={() => setSheetOpen(false)}>
-                <Link href="/admissions">Apply Now</Link>
-              </Button>
-              <Button asChild className="w-full" variant="outline" onClick={() => setSheetOpen(false)}>
-                <Link href="/login">Student Login</Link>
-              </Button>
-            </div>
+    <Sheet open={isSheetOpen} onOpenChange={setSheetOpen}>
+      <SheetTrigger asChild>
+        <Button variant="ghost" size="icon">
+          <Menu className="h-6 w-6" />
+          <span className="sr-only">Open Menu</span>
+        </Button>
+      </SheetTrigger>
+      <SheetContent side="left" className="w-full max-w-sm pr-0">
+        <SheetHeader className="flex-row items-center justify-between border-b px-6 py-4">
+          <Logo />
+          <SheetTrigger asChild>
+            <Button variant="ghost" size="icon">
+              <X className="h-6 w-6" />
+              <span className="sr-only">Close Menu</span>
+            </Button>
+          </SheetTrigger>
+        </SheetHeader>
+        <div className="flex h-full flex-col">
+          <nav className="flex flex-col gap-2 p-6">
+            <NavContent isMobile />
+          </nav>
+          <div className="mt-auto flex flex-col gap-4 border-t p-6">
+            <Button
+              asChild
+              className="w-full"
+              onClick={() => setSheetOpen(false)}
+            >
+              <Link href="/admissions">Apply Now</Link>
+            </Button>
+            <Button
+              asChild
+              className="w-full"
+              variant="outline"
+              onClick={() => setSheetOpen(false)}
+            >
+              <Link href="/login">Student Login</Link>
+            </Button>
           </div>
-        </SheetContent>
-      </Sheet>
-    </div>
-  );
-
-  const LoadingSkeletons = () => (
-    <>
-      <div className="h-9 w-24 animate-pulse rounded-md bg-muted"></div>
-      <div className="h-9 w-24 animate-pulse rounded-md bg-muted"></div>
-    </>
+        </div>
+      </SheetContent>
+    </Sheet>
   );
 
   return (
@@ -110,15 +162,25 @@ export function Header() {
           <Logo className="h-6" />
         </Link>
         <div className="flex flex-1 items-center justify-end gap-4">
-          {!isClient ? (
-            <LoadingSkeletons />
-          ) : isMobile ? (
-            <MobileNav />
-          ) : (
+          {isClient && !isMobile && (
             <>
               <DesktopNav />
-              <DesktopActions />
+              <div className="flex items-center gap-4">
+                <Button asChild variant="outline">
+                  <Link href="/login">Student Login</Link>
+                </Button>
+                <Button asChild>
+                  <Link href="/admissions">Apply Now</Link>
+                </Button>
+              </div>
             </>
+          )}
+          {isClient && isMobile && <MobileNav />}
+          {!isClient && (
+            <div className="flex items-center gap-4">
+              <div className="h-9 w-24 animate-pulse rounded-md bg-muted"></div>
+              <div className="h-9 w-24 animate-pulse rounded-md bg-muted"></div>
+            </div>
           )}
         </div>
       </div>

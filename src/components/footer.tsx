@@ -7,9 +7,9 @@ import { Input } from './ui/input';
 
 export function Footer() {
   const footerLinks = [
-    { name: 'Apply Now', href: '/admissions' },
+    { name: 'Apply Now', href: '/admissions/apply' },
     { name: 'Events', href: '/events' },
-    { name: 'Careers', href: '/about/newsroom' },
+    { name: 'Newsroom & Careers', href: '/about/newsroom' },
     { name: 'Blog', href: '/resources/blog' },
     { name: 'Privacy Policy', href: '/legal/privacy' },
     { name: 'Terms of Service', href: '/legal/terms' },
@@ -34,7 +34,7 @@ export function Footer() {
           <div className="md:col-span-2">
             <h3 className="font-headline text-sm font-semibold tracking-wider">Navigate</h3>
             <ul className="mt-4 space-y-2">
-              {navLinks.slice(1, 6).map((link) => (
+              {navLinks.filter(l => l.name !== 'Home').map((link) => (
                 <li key={link.name}>
                   <Link href={link.href} className="text-sm text-muted-foreground hover:text-primary">
                     {link.name}
