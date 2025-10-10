@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
@@ -53,7 +54,7 @@ export default function StudentLifePage() {
                 More Than Just a Degree
               </h2>
               <p className="mt-4 text-lg text-muted-foreground">
-                At GlobalEduConnect, your education extends beyond the classroom. We provide a holistic experience designed to foster personal growth, professional development, and lifelong connections.
+                At AIMS Qualifications, your education extends beyond the classroom. We provide a holistic experience designed to foster personal growth, professional development, and lifelong connections.
               </p>
                <div className="mt-8">
                   <Button asChild>

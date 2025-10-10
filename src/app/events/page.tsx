@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { events } from '@/lib/data';
@@ -12,6 +13,12 @@ import {
 import { Button } from '@/components/ui/button';
 import { Calendar, MapPin } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Research & Events — AIMS Qualifications',
+  description: 'Read research outputs, register for conferences, open days and webinars.',
+};
 
 export default function EventsPage() {
   return (
