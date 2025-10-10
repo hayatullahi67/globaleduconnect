@@ -10,10 +10,13 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/logo';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { useIsMobile } from '@/hooks/use-mobile';
+
 
 export function Header() {
   const pathname = usePathname();
   const [isSheetOpen, setSheetOpen] = useState(false);
+  const isMobile = useIsMobile();
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
@@ -21,7 +24,7 @@ export function Header() {
   }, []);
 
   const DesktopNav = () => (
-    <nav className="hidden items-center space-x-6 text-sm font-medium md:flex">
+    <nav className="flex items-center space-x-6 text-sm font-medium">
       {navLinks.map((link) => (
         <Link
           key={link.name}
@@ -36,14 +39,14 @@ export function Header() {
       ))}
     </nav>
   );
-  
+
   const DesktopActions = () => (
      <div className="flex items-center gap-4">
         <Button asChild variant="outline">
           <Link href="/login">Student Login</Link>
         </Button>
         <Button asChild>
-          <Link href="/admissions/apply">Apply Now</Link>
+          <Link href="/admissions">Apply Now</Link>
         </Button>
       </div>
   );
@@ -81,7 +84,7 @@ export function Header() {
             </nav>
             <div className="mt-auto flex flex-col gap-4 border-t p-6">
                <Button asChild className="w-full" onClick={() => setSheetOpen(false)}>
-                <Link href="/admissions/apply">Apply Now</Link>
+                <Link href="/admissions">Apply Now</Link>
               </Button>
               <Button asChild className="w-full" variant="outline" onClick={() => setSheetOpen(false)}>
                 <Link href="/login">Student Login</Link>
@@ -109,15 +112,12 @@ export function Header() {
         <div className="flex flex-1 items-center justify-end gap-4">
           {!isClient ? (
             <LoadingSkeletons />
+          ) : isMobile ? (
+            <MobileNav />
           ) : (
             <>
-              <div className="hidden md:flex md:flex-1 md:items-center md:justify-end md:gap-4">
-                 <DesktopNav />
-                 <DesktopActions />
-              </div>
-              <div className="flex flex-1 items-center justify-end md:hidden">
-                 <MobileNav />
-              </div>
+              <DesktopNav />
+              <DesktopActions />
             </>
           )}
         </div>
