@@ -7,8 +7,8 @@ import { Input } from './ui/input';
 
 export function Footer() {
   const footerLinks = [
-    { name: 'Apply Now', href: '/admissions/apply' },
-    { name: 'Events', href: '/research-events/calendar' },
+    { name: 'Apply Now', href: '/admissions' },
+    { name: 'Events', href: '/events' },
     { name: 'Careers', href: '/about/newsroom' },
     { name: 'Blog', href: '/resources/blog' },
     { name: 'Privacy Policy', href: '/legal/privacy' },

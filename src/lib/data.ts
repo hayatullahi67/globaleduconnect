@@ -20,12 +20,11 @@ export type NavLink = {
 
 export const navLinks: NavLink[] = [
   { name: 'Home', href: '/' },
-  { name: 'Programmes', href: '/programmes' },
+  { name: 'Programmes', href: '/programs' },
   { name: 'Admissions', href: '/admissions' },
   { name: 'About', href: '/about' },
   { name: 'Student Life', href: '/student-life' },
-  { name: 'Research & Events', href: '/research-events' },
-  { name: 'Resources', href: '/resources' },
+  { name: 'Events', href: '/events' },
   { name: 'Contact', href: '/contact' },
 ];
 
