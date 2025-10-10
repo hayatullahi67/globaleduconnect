@@ -64,7 +64,15 @@ export const navLinks: NavLink[] = [
         { name: 'Wellbeing & Support', href: '/student-life/support' },
     ],
   },
-  { name: 'Events', href: '/events' },
+  { 
+    name: 'Events', 
+    href: '/events',
+    subLinks: [
+        { name: 'Events Calendar', href: '/events/calendar' },
+        { name: 'Publications', href: '/events/publications' },
+        { name: 'Open Days', href: '/events/open-days' },
+    ],
+  },
   { name: 'Contact', href: '/contact' },
 ];
 
