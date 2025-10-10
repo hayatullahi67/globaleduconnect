@@ -12,6 +12,7 @@ import {
   Lightbulb,
   MapPin,
   Users,
+  Star,
 } from 'lucide-react';
 
 export type NavLink = {
@@ -22,7 +23,17 @@ export type NavLink = {
 
 export const navLinks: NavLink[] = [
   { name: 'Home', href: '/' },
-  { name: 'Programmes', href: '/programs' },
+  { 
+    name: 'Programmes', 
+    href: '/programs',
+    subLinks: [
+      { name: 'Undergraduate', href: '/programs/undergraduate' },
+      { name: 'Postgraduate', href: '/programs/postgraduate' },
+      { name: 'Diploma', href: '/programs/diploma' },
+      { name: 'Doctorate', href: '/programs/doctorate' },
+      { name: 'Online', href: '/programs/online' },
+    ]
+  },
   { name: 'Admissions', href: '/admissions' },
   {
     name: 'About',
@@ -137,6 +148,24 @@ export const programs: Program[] = [
     admissionRequirements: ["Master's Degree", 'Minimum 5 years of management experience'],
     careerOpportunities: ['C-level Executive', 'Consultant', 'Business School Professor'],
     startDate: 'Anytime',
+  },
+  {
+    id: '5',
+    slug: 'bachelor-of-business-administration',
+    title: 'Bachelor of Business Administration',
+    level: "Undergraduate",
+    mode: 'On-campus',
+    duration: '3 Years',
+    tuitionFee: 7500,
+    imageId: 'program-bachelors',
+    overview: 'A comprehensive degree covering all aspects of business administration.',
+    curriculum: [
+        { module: 'Marketing Principles', description: 'Core concepts for marketing.' },
+        { module: 'Financial Accounting', description: 'Principles of financial accounting.' },
+    ],
+    admissionRequirements: ['High School Diploma'],
+    careerOpportunities: ['Business Analyst', 'Marketing Manager'],
+    startDate: 'September 1, 2024',
   },
   {
     id: '6',
@@ -344,3 +373,4 @@ export const newsItems = [
         content: 'Dr. Evelyn Reed, President of AIMS Qualifications, shared her vision for the future of higher education in a keynote address at the Global Education Summit. She emphasized the need for flexible, accessible, and technology-driven learning models.'
     },
 ];
+

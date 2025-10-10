@@ -121,6 +121,7 @@ export function Header() {
       </SheetTrigger>
       <SheetContent side="left" className="w-full max-w-sm pr-0">
         <SheetHeader className="flex-row items-center justify-between border-b px-6 py-4">
+          <SheetTitle className="sr-only">Main Menu</SheetTitle>
           <Logo />
           <SheetTrigger asChild>
             <Button variant="ghost" size="icon">
