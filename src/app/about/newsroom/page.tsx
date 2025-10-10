@@ -4,17 +4,12 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Briefcase, Newspaper, ChevronRight } from 'lucide-react';
 import type { Metadata } from 'next';
+import { newsItems } from '@/lib/data';
 
 export const metadata: Metadata = {
     title: 'Newsroom & Careers | AIMS Qualifications',
     description: 'Read the latest news from AIMS Qualifications and explore career opportunities with us.',
 };
-
-const newsItems = [
-    { title: 'AIMS Qualifications Launches New AI Doctorate Program', date: '2024-10-15', category: 'Academics' },
-    { title: 'Partnership with Global Tech Inc. to Offer New Internships', date: '2024-09-30', category: 'Partnerships' },
-    { title: 'Our President, Dr. Evelyn Reed, on the Future of Education', date: '2024-09-20', category: 'Leadership' },
-];
 
 const jobOpenings = [
     { title: 'Admissions Counselor', department: 'Admissions', location: 'On-campus' },
@@ -48,8 +43,15 @@ export default function NewsroomPage() {
                   <CardDescription>{item.date} | {item.category}</CardDescription>
                   <CardTitle className="font-headline text-xl">{item.title}</CardTitle>
                 </CardHeader>
+                <CardContent>
+                  <p className="text-sm text-muted-foreground line-clamp-3">{item.content}</p>
+                </CardContent>
                 <CardFooter>
-                    <Button variant="link" className="p-0">Read More <ChevronRight className="ml-1 h-4 w-4" /></Button>
+                  <Button variant="link" className="p-0" asChild>
+                    <Link href={`/about/newsroom/${item.slug}`}>
+                      Read More <ChevronRight className="ml-1 h-4 w-4" />
+                    </Link>
+                  </Button>
                 </CardFooter>
               </Card>
             ))}

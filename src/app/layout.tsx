@@ -31,7 +31,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={cn("!scroll-smooth", inter.variable, playfairDisplay.variable)}>
       <head/>
-      <body>
+      <body className="prose-headings:font-headline">
         <ClientLayout>{children}</ClientLayout>
       </body>
     </html>

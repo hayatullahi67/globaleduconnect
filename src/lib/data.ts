@@ -316,3 +316,31 @@ export const whyChooseUsPageData = {
         { title: 'Global Internships', description: 'We partner with multinational corporations to provide exclusive internship placements for our students.', icon: Briefcase },
     ]
 };
+
+
+export const newsItems = [
+    { 
+        slug: 'aims-launches-new-ai-doctorate-program',
+        title: 'AIMS Qualifications Launches New AI Doctorate Program', 
+        date: '2024-10-15', 
+        category: 'Academics',
+        imageId: 'event-1',
+        content: 'AIMS Qualifications has announced the launch of its groundbreaking Doctorate in Artificial Intelligence program, designed to cultivate the next generation of AI researchers and leaders. The program will focus on ethics, advanced machine learning, and real-world applications.'
+    },
+    { 
+        slug: 'partnership-with-global-tech-inc',
+        title: 'Partnership with Global Tech Inc. to Offer New Internships', 
+        date: '2024-09-30', 
+        category: 'Partnerships',
+        imageId: 'internship-1',
+        content: 'In a landmark move, AIMS Qualifications has partnered with Global Tech Inc. to provide exclusive internship opportunities for its top students. This collaboration will bridge the gap between academia and industry, offering students invaluable hands-on experience.'
+    },
+    { 
+        slug: 'dr-evelyn-reed-on-the-future-of-education',
+        title: 'Our President, Dr. Evelyn Reed, on the Future of Education', 
+        date: '2024-09-20', 
+        category: 'Leadership',
+        imageId: 'testimonial-1',
+        content: 'Dr. Evelyn Reed, President of AIMS Qualifications, shared her vision for the future of higher education in a keynote address at the Global Education Summit. She emphasized the need for flexible, accessible, and technology-driven learning models.'
+    },
+];
