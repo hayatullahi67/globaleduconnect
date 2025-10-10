@@ -27,6 +27,7 @@ export const navLinks: NavLink[] = [
     name: 'Programmes', 
     href: '/programs',
     subLinks: [
+      { name: 'All Courses', href: '/programs/courses' },
       { name: 'Undergraduate', href: '/programs/undergraduate' },
       { name: 'Postgraduate', href: '/programs/postgraduate' },
       { name: 'Diploma', href: '/programs/diploma' },
@@ -391,8 +392,7 @@ export const newsItems = [
         imageId: 'internship-1',
         content: 'In a landmark move, AIMS Qualifications has partnered with Global Tech Inc. to provide exclusive internship opportunities for its top students. This collaboration will bridge the gap between academia and industry, offering students invaluable hands-on experience.'
     },
-    { 
-        slug: 'dr-evelyn-reed-on-the-future-of-education',
+    { slug: 'dr-evelyn-reed-on-the-future-of-education',
         title: 'Our President, Dr. Evelyn Reed, on the Future of Education', 
         date: '2024-09-20', 
         category: 'Leadership',
