@@ -7,7 +7,6 @@ import {
   Users,
   Briefcase,
   HeartHandshake,
-  Lightbulb,
   ChevronRight,
   GraduationCap
 } from 'lucide-react';
@@ -25,25 +24,25 @@ const lifeSections = [
         icon: GraduationCap,
         title: "Campus Experience",
         href: "/student-life/campus",
-        description: "Immerse yourself in a vibrant and diverse community with students from over 50 countries.",
+        description: "Immerse yourself in a vibrant community with world-class facilities and a dynamic atmosphere.",
     },
     {
         icon: Briefcase,
         title: "Career Services",
         href: "/student-life/careers",
-        description: "We connect you with our network of global partners for exclusive internships and job opportunities.",
+        description: "From day one, our team is dedicated to your professional success.",
     },
     {
         icon: Users,
         title: "Clubs & Organizations",
         href: "/student-life/clubs",
-        description: "Join clubs, attend workshops, and participate in cultural events. There's always something happening.",
+        description: "Find your community, explore your passions, and develop leadership skills.",
     },
     {
         icon: HeartHandshake,
         title: "Wellbeing & Support",
         href: "/student-life/support",
-        description: "Access academic advising, counseling, and health services to ensure you thrive during your studies.",
+        description: "We provide comprehensive resources to support your academic and personal journey.",
     },
 ]
 

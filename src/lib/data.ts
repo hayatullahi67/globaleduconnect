@@ -54,7 +54,16 @@ export const navLinks: NavLink[] = [
       { name: 'Newsroom & Careers', href: '/about/newsroom' },
     ],
   },
-  { name: 'Student Life', href: '/student-life' },
+  { 
+    name: 'Student Life', 
+    href: '/student-life',
+    subLinks: [
+        { name: 'Campus Experience', href: '/student-life/campus' },
+        { name: 'Career Services', href: '/student-life/careers' },
+        { name: 'Clubs & Organizations', href: '/student-life/clubs' },
+        { name: 'Wellbeing & Support', href: '/student-life/support' },
+    ],
+  },
   { name: 'Events', href: '/events' },
   { name: 'Contact', href: '/contact' },
 ];
@@ -383,4 +392,3 @@ export const newsItems = [
         content: 'Dr. Evelyn Reed, President of AIMS Qualifications, shared her vision for the future of higher education in a keynote address at the Global Education Summit. She emphasized the need for flexible, accessible, and technology-driven learning models.'
     },
 ];
-
