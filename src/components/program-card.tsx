@@ -20,25 +20,28 @@ type ProgramCardProps = {
 
 export function ProgramCard({ program }: ProgramCardProps) {
   const image = PlaceHolderImages.find((img) => img.id === program.imageId);
+  const programUrl = `/programs/${program.level.toLowerCase()}/${program.slug}`;
 
   return (
     <Card className="flex h-full flex-col overflow-hidden transition-shadow duration-300 hover:shadow-xl">
       <CardHeader className="p-0">
         <div className="relative h-48 w-full">
-          <Image
-            src={image?.imageUrl ?? `https://picsum.photos/seed/${program.id}/600/400`}
-            alt={image?.description ?? program.title}
-            data-ai-hint={image?.imageHint ?? 'education university'}
-            fill
-            className="object-cover"
-          />
+          <Link href={programUrl}>
+            <Image
+              src={image?.imageUrl ?? `https://picsum.photos/seed/${program.id}/600/400`}
+              alt={image?.description ?? program.title}
+              data-ai-hint={image?.imageHint ?? 'education university'}
+              fill
+              className="object-cover"
+            />
+          </Link>
            <Badge variant="secondary" className="absolute right-3 top-3">{program.level}</Badge>
         </div>
       </CardHeader>
       <CardContent className="flex flex-1 flex-col p-6">
         <CardTitle className="font-headline text-xl leading-tight">
           <Link
-            href={`/programs/${program.slug}`}
+            href={programUrl}
             className="hover:text-primary"
           >
             {program.title}
@@ -61,7 +64,7 @@ export function ProgramCard({ program }: ProgramCardProps) {
       </CardContent>
       <CardFooter className="p-6 pt-0">
         <Button asChild className="w-full" variant="outline">
-          <Link href={`/programs/${program.slug}`}>
+          <Link href={programUrl}>
             View Details <ArrowRight className="ml-2 h-4 w-4" />
           </Link>
         </Button>

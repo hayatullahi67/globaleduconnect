@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import type { Metadata } from 'next';
 import { ProgramCard } from '@/components/program-card';
 import { programs, type Program } from '@/lib/data';
 import {
@@ -11,6 +12,10 @@ import {
 } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+
+// Note: We can't export metadata from a 'use client' component. 
+// This should be moved to a layout or page file that is a Server Component if needed.
+// For now, we will add it to the main layout.
 
 const levels = ["All", ...Array.from(new Set(programs.map(p => p.level)))];
 const modes = ["All", "On-campus", "Online"];

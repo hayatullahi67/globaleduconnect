@@ -26,15 +26,32 @@ import {
   TabsList,
   TabsTrigger,
 } from '@/components/ui/tabs';
+import type { Metadata } from 'next';
 
 type ProgramDetailPageProps = {
   params: {
+    level: string;
     slug: string;
   };
 };
 
+export async function generateMetadata({ params }: ProgramDetailPageProps): Promise<Metadata> {
+  const program = programs.find((p) => p.level.toLowerCase() === params.level && p.slug === params.slug);
+
+  if (!program) {
+    return {
+      title: 'Program Not Found',
+    };
+  }
+
+  return {
+    title: `${program.title} | AIMS Qualifications`,
+    description: program.overview.substring(0, 160) + '...',
+  };
+}
+
 export default function ProgramDetailPage({ params }: ProgramDetailPageProps) {
-  const program = programs.find((p) => p.slug === params.slug);
+  const program = programs.find((p) => p.level.toLowerCase() === params.level && p.slug === params.slug);
 
   if (!program) {
     notFound();
@@ -158,4 +175,11 @@ export default function ProgramDetailPage({ params }: ProgramDetailPageProps) {
       </div>
     </div>
   );
+}
+
+export async function generateStaticParams() {
+    return programs.map((program) => ({
+      level: program.level.toLowerCase(),
+      slug: program.slug,
+    }));
 }
