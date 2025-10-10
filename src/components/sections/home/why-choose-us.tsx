@@ -7,7 +7,7 @@ export function WhyChooseUs() {
       <div className="container mx-auto max-w-7xl">
         <div className="mb-12 text-center">
           <h2 className="font-headline text-3xl font-bold text-primary md:text-4xl">
-            Why Choose GlobalEduConnect?
+            Why Choose AIMS?
           </h2>
           <p className="mx-auto mt-4 max-w-3xl text-lg text-muted-foreground">
             We are dedicated to providing a transformative educational experience that is global, accessible, and career-oriented.

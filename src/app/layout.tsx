@@ -1,4 +1,5 @@
-import type { Metadata } from 'next';
+'use client';
+
 import { Inter, Playfair_Display } from 'next/font/google';
 import './globals.css';
 import { Header } from '@/components/header';
@@ -6,6 +7,7 @@ import { Footer } from '@/components/footer';
 import { Toaster } from '@/components/ui/toaster';
 import { Chatbot } from '@/components/chatbot';
 import { cn } from '@/lib/utils';
+import type { Metadata } from 'next';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -19,10 +21,11 @@ const playfairDisplay = Playfair_Display({
   display: 'swap',
 });
 
+// This metadata will be overridden by page-specific metadata
 export const metadata: Metadata = {
-  title: 'GlobalEduConnect | Affordable Global Education',
+  title: 'AIMS Qualifications | Transforming Future Professionals',
   description:
-    'Advance your career with affordable international diplomas, bachelor’s, master’s, DBA, and PhD programs.',
+    'Explore programmes, student support, admissions, events, and research at AIMS Qualifications. Apply or request our prospectus today.',
 };
 
 export default function RootLayout({

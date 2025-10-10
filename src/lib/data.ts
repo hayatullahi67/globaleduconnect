@@ -20,11 +20,12 @@ export type NavLink = {
 
 export const navLinks: NavLink[] = [
   { name: 'Home', href: '/' },
-  { name: 'Programs', href: '/programs' },
+  { name: 'Programmes', href: '/programmes' },
   { name: 'Admissions', href: '/admissions' },
   { name: 'About', href: '/about' },
   { name: 'Student Life', href: '/student-life' },
-  { name: 'Events', href: '/events' },
+  { name: 'Research & Events', href: '/research-events' },
+  { name: 'Resources', href: '/resources' },
   { name: 'Contact', href: '/contact' },
 ];
 
@@ -40,7 +41,7 @@ export type Program = {
   id: string;
   slug: string;
   title: string;
-  level: 'Diploma' | "Bachelor's" | "Master's" | 'DBA' | 'PhD' | 'Online';
+  level: 'Diploma' | "Undergraduate" | "Postgraduate" | 'Doctorate' | 'Online';
   mode: 'Online' | 'On-campus';
   duration: string;
   tuitionFee: number;
@@ -55,8 +56,8 @@ export type Program = {
 export const programs: Program[] = [
   {
     id: '1',
-    slug: 'strategic-management-diploma',
-    title: 'Diploma in Strategic Management',
+    slug: 'diploma-in-business-studies',
+    title: 'Diploma in Business Studies',
     level: 'Diploma',
     mode: 'Online',
     duration: '1 Year',
@@ -73,47 +74,47 @@ export const programs: Program[] = [
   },
   {
     id: '2',
-    slug: 'bachelor-of-business-administration',
-    title: 'Bachelor of Business Administration',
-    level: "Bachelor's",
+    slug: 'bachelor-of-computer-science',
+    title: 'Bachelor of Computer Science',
+    level: "Undergraduate",
     mode: 'On-campus',
     duration: '3 Years',
     tuitionFee: 8000,
     imageId: 'program-bachelors',
-    overview: 'A comprehensive degree covering all aspects of business administration, from finance to marketing.',
+    overview: 'A comprehensive degree covering all aspects of computer science, from software engineering to AI.',
     curriculum: [
-        { module: 'Financial Accounting', description: 'Understanding and preparing financial statements.' },
-        { module: 'Marketing Principles', description: 'Fundamentals of marketing in the digital age.' },
-        { module: 'Operations Management', description: 'Managing production and service delivery.' },
+        { module: 'Data Structures & Algorithms', description: 'Core concepts for efficient programming.' },
+        { module: 'Software Engineering', description: 'Principles of building robust software.' },
+        { module: 'Operating Systems', description: 'Understanding how computers manage resources.' },
     ],
-    admissionRequirements: ['High School Diploma', 'English Proficiency Test'],
-    careerOpportunities: ['Marketing Manager', 'Financial Analyst', 'HR Specialist'],
+    admissionRequirements: ['High School Diploma', 'Mathematics Proficiency'],
+    careerOpportunities: ['Software Engineer', 'Data Analyst', 'Systems Architect'],
     startDate: 'September 1, 2024',
   },
   {
     id: '3',
-    slug: 'master-of-science-in-ai',
-    title: 'Master of Science in AI',
-    level: "Master's",
+    slug: 'master-of-science-in-data-science',
+    title: 'MSc in Data Science',
+    level: "Postgraduate",
     mode: 'On-campus',
     duration: '2 Years',
     tuitionFee: 12000,
     imageId: 'program-masters',
-    overview: 'An advanced degree focusing on artificial intelligence and machine learning, equipping students with skills for the tech industry.',
+    overview: 'An advanced degree focusing on data science and machine learning, equipping students with skills for the tech industry.',
     curriculum: [
         { module: 'Machine Learning', description: 'Algorithms and statistical models.' },
-        { module: 'Natural Language Processing', description: 'Teaching computers to understand human language.' },
+        { module: 'Big Data Technologies', description: 'Working with large-scale data systems.' },
         { module: 'AI Ethics', description: 'Ethical considerations in AI development.' },
     ],
     admissionRequirements: ["Bachelor's Degree in a related field", 'Programming experience'],
-    careerOpportunities: ['AI Specialist', 'Data Scientist', 'Machine Learning Engineer'],
+    careerOpportunities: ['Data Scientist', 'Machine Learning Engineer', 'BI Analyst'],
     startDate: 'October 1, 2024',
   },
   {
     id: '4',
     slug: 'doctor-of-business-administration',
     title: 'Doctor of Business Administration (DBA)',
-    level: 'DBA',
+    level: 'Doctorate',
     mode: 'Online',
     duration: '3 Years',
     tuitionFee: 20000,
@@ -127,25 +128,6 @@ export const programs: Program[] = [
     admissionRequirements: ["Master's Degree", 'Minimum 5 years of management experience'],
     careerOpportunities: ['C-level Executive', 'Consultant', 'Business School Professor'],
     startDate: 'Anytime',
-  },
-  {
-    id: '5',
-    slug: 'phd-in-sustainable-development',
-    title: 'PhD in Sustainable Development',
-    level: 'PhD',
-    mode: 'On-campus',
-    duration: '4 Years',
-    tuitionFee: 15000,
-    imageId: 'program-phd',
-    overview: 'A research-intensive doctorate focused on addressing global challenges related to sustainability.',
-    curriculum: [
-        { module: 'Economics of Sustainability', description: 'Economic models for sustainable growth.' },
-        { module: 'Climate Change Policy', description: 'Policy solutions for climate change.' },
-        { module: 'Thesis Research', description: 'Independent research leading to a doctoral thesis.' },
-    ],
-    admissionRequirements: ["Master's Degree in a relevant field", 'Strong research proposal'],
-    careerOpportunities: ['Researcher', 'Policy Advisor', 'Academic'],
-    startDate: 'September 1, 2024',
   },
   {
     id: '6',
@@ -168,6 +150,7 @@ export const programs: Program[] = [
   },
 ];
 
+
 export type Testimonial = {
   name: string;
   program: string;
@@ -184,13 +167,13 @@ export const testimonials: Testimonial[] = [
   },
   {
     name: 'Johnathan Smith',
-    program: 'Bachelor of Business Administration',
-    quote: 'GlobalEduConnect provided me with an incredible foundation. The internship opportunities were a game-changer for my career.',
+    program: 'BSc Computer Science',
+    quote: 'AIMS Qualifications provided me with an incredible foundation. The internship opportunities were a game-changer for my career.',
     imageId: 'testimonial-2',
   },
   {
     name: 'Isabella Rossi',
-    program: 'MSc in AI',
+    program: 'MSc in Data Science',
     quote: 'The curriculum is cutting-edge and the professors are leaders in the field. I felt challenged and supported throughout my journey.',
     imageId: 'testimonial-3',
   },
