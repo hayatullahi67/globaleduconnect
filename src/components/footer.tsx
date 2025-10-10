@@ -10,7 +10,7 @@ export function Footer() {
     { name: 'Apply Now', href: '/admissions/apply' },
     { name: 'Events', href: '/events' },
     { name: 'Newsroom & Careers', href: '/about/newsroom' },
-    { name: 'Blog', href: '/resources/blog' },
+    { name: 'Contact', href: '/contact' },
     { name: 'Privacy Policy', href: '/legal/privacy' },
     { name: 'Terms of Service', href: '/legal/terms' },
   ];
