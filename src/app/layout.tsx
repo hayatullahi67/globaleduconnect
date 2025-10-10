@@ -1,13 +1,8 @@
-'use client';
-
-import { Inter, Playfair_Display } from 'next/font/google';
 import './globals.css';
-import { Header } from '@/components/header';
-import { Footer } from '@/components/footer';
-import { Toaster } from '@/components/ui/toaster';
-import { Chatbot } from '@/components/chatbot';
-import { cn } from '@/lib/utils';
 import type { Metadata } from 'next';
+import { Inter, Playfair_Display } from 'next/font/google';
+import { cn } from '@/lib/utils';
+import { ClientLayout } from '@/components/client-layout';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -36,14 +31,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={cn("!scroll-smooth", inter.variable, playfairDisplay.variable)}>
       <head/>
-      <body className="font-body antialiased">
-        <div className="flex min-h-screen flex-col">
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
-        </div>
-        <Chatbot />
-        <Toaster />
+      <body>
+        <ClientLayout>{children}</ClientLayout>
       </body>
     </html>
   );
