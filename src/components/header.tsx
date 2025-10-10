@@ -148,7 +148,7 @@ export function Header() {
               variant="outline"
               onClick={() => setSheetOpen(false)}
             >
-              <Link href="/login">Student Login</Link>
+              <Link href="/login">Login</Link>
             </Button>
           </div>
         </div>
@@ -168,7 +168,7 @@ export function Header() {
               <DesktopNav />
               <div className="flex items-center gap-4">
                 <Button asChild variant="outline">
-                  <Link href="/login">Student Login</Link>
+                  <Link href="/login">Login</Link>
                 </Button>
                 <Button asChild>
                   <Link href="/admissions">Apply Now</Link>
