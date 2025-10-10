@@ -15,6 +15,17 @@ const leadershipTeam = [
   { name: 'Ms. Fatima Hassan', role: 'Chief Operating Officer', imageId: 'testimonial-3' },
 ];
 
+const facultyMembers = [
+  { name: 'Dr. Kenji Tanaka', department: 'Computer Science', imageId: 'faculty-1' },
+  { name: 'Prof. Maria Garcia', department: 'Business Administration', imageId: 'faculty-2' },
+  { name: 'Dr. Samuel Adebayo', department: 'Data Science', imageId: 'faculty-3' },
+  { name: 'Prof. Emily White', department: 'International Relations', imageId: 'faculty-4' },
+  { name: 'Dr. Aarav Patel', department: 'Finance & Economics', imageId: 'faculty-5' },
+  { name: 'Prof. Sofia Volkov', department: 'Art & Design', imageId: 'faculty-6' },
+  { name: 'Dr. Li Wei', department: 'Engineering', imageId: 'faculty-7' },
+  { name: 'Prof. James O\'Connell', department: 'Law & Ethics', imageId: 'faculty-8' },
+];
+
 export default function LeadershipPage() {
   return (
     <div className="bg-background">
@@ -40,7 +51,7 @@ export default function LeadershipPage() {
             {leadershipTeam.map((member) => {
               const image = PlaceHolderImages.find(p => p.id === member.imageId);
               return (
-                <Card key={member.name} className="text-center">
+                <Card key={member.name} className="text-center transition-shadow hover:shadow-lg">
                   <CardHeader>
                     {image && (
                       <div className="relative mx-auto h-32 w-32">
@@ -73,17 +84,29 @@ export default function LeadershipPage() {
             </p>
           </div>
             <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-                {[...Array(8)].map((_, i) => (
-                    <Card key={i}>
+                {facultyMembers.map((member) => {
+                  const image = PlaceHolderImages.find(p => p.id === member.imageId);
+                  return (
+                    <Card key={member.name} className="text-center transition-shadow hover:shadow-lg">
                         <CardHeader>
-                            <div className="mx-auto h-24 w-24 rounded-full bg-muted animate-pulse" />
+                           {image && (
+                            <div className="relative mx-auto h-24 w-24">
+                                <Image
+                                src={image.imageUrl}
+                                alt={member.name}
+                                fill
+                                className="rounded-full object-cover"
+                                />
+                            </div>
+                            )}
                         </CardHeader>
-                         <CardContent className="text-center">
-                            <div className="h-5 w-3/4 mx-auto bg-muted rounded animate-pulse" />
-                            <div className="h-4 w-1/2 mx-auto mt-2 bg-muted rounded animate-pulse" />
+                         <CardContent>
+                            <h3 className="font-semibold">{member.name}</h3>
+                            <p className="text-sm text-muted-foreground">{member.department}</p>
                         </CardContent>
                     </Card>
-                ))}
+                  )
+                })}
             </div>
         </section>
       </div>

@@ -2,11 +2,25 @@
 import { whyChooseUsPageData } from '@/lib/data';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import type { Metadata } from 'next';
+import { Building } from 'lucide-react';
 
 export const metadata: Metadata = {
     title: 'Accreditation & Partnerships | AIMS Qualifications',
     description: 'Learn about our international accreditations and partnerships with leading institutions.',
 };
+
+const partners = [
+    "Global Tech Inc.",
+    "Innovate Africa",
+    "Pinnacle Corp.",
+    "Quantum Solutions",
+    "Starlight Ventures",
+    "Nexus Industries",
+    "Momentum Labs",
+    "Apex Health",
+    "Silverline Financial",
+    "EcoBuilders Group"
+];
 
 export default function AccreditationPage() {
   return (
@@ -32,7 +46,7 @@ export default function AccreditationPage() {
           {whyChooseUsPageData.accreditations.map((acc, index) => (
             <div
               key={index}
-              className="flex items-center gap-4 rounded-lg border bg-card p-6"
+              className="flex items-center gap-4 rounded-lg border bg-card p-6 transition-shadow hover:shadow-md"
             >
               <acc.logo className="h-10 w-10 flex-shrink-0 text-accent" />
               <p className="font-semibold">{acc.name}</p>
@@ -48,9 +62,12 @@ export default function AccreditationPage() {
                 </p>
             </div>
             <div className="mt-12 grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-5">
-                {[...Array(10)].map((_, i) => (
-                    <div key={i} className="flex items-center justify-center p-4">
-                        <div className="h-12 w-32 bg-muted rounded animate-pulse" />
+                {partners.map((partner, i) => (
+                    <div key={i} className="flex items-center justify-center rounded-lg border bg-card p-6 transition-shadow hover:shadow-md">
+                        <div className="flex flex-col items-center justify-center gap-2 text-center sm:flex-row sm:text-left">
+                            <Building className="h-6 w-6 text-muted-foreground sm:h-8 sm:w-8" />
+                            <p className="text-sm font-medium text-muted-foreground">{partner}</p>
+                        </div>
                     </div>
                 ))}
             </div>
