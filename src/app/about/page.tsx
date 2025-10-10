@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Check, ChevronRight } from 'lucide-react';
+import { Check, ChevronRight, Book, Shield, Users } from 'lucide-react';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -20,6 +20,24 @@ export default function AboutPage() {
       { href: '/about/leadership', title: 'Leadership & Faculty' },
       { href: '/about/accreditation', title: 'Accreditation & Partnerships' },
       { href: '/about/newsroom', title: 'Newsroom & Careers' },
+  ];
+  
+  const values = [
+    {
+      icon: Book,
+      title: "Excellence",
+      description: "Striving for the highest standards in teaching, research, and student support.",
+    },
+    {
+      icon: Shield,
+      title: "Accessibility",
+      description: "Breaking down financial and geographical barriers to quality education.",
+    },
+    {
+      icon: Users,
+      title: "Innovation",
+      description: "Embracing technology and new teaching methodologies to enhance learning.",
+    }
   ];
 
   return (
@@ -62,41 +80,33 @@ export default function AboutPage() {
         
         {/* Mission & Values */}
         <section>
-          <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
-            <div>
-              <h2 className="font-headline text-3xl font-bold text-primary">
-                Our Mission & Values
-              </h2>
-              <p className="mt-4 text-lg text-muted-foreground">
-                We are committed to democratizing education by providing
-                world-class, affordable, and accessible learning opportunities.
-                Our mission is to empower a new generation of global leaders,
-                thinkers, and innovators from Africa and beyond.
-              </p>
-            </div>
-            <div className="space-y-4">
-              <div className="rounded-lg border bg-card p-4">
-                <h3 className="font-semibold">Excellence</h3>
-                <p className="text-sm text-muted-foreground">
-                  Striving for the highest standards in teaching, research, and
-                  student support.
-                </p>
-              </div>
-              <div className="rounded-lg border bg-card p-4">
-                <h3 className="font-semibold">Accessibility</h3>
-                <p className="text-sm text-muted-foreground">
-                  Breaking down financial and geographical barriers to quality
-                  education.
-                </p>
-              </div>
-              <div className="rounded-lg border bg-card p-4">
-                <h3 className="font-semibold">Innovation</h3>
-                <p className="text-sm text-muted-foreground">
-                  Embracing technology and new teaching methodologies to enhance
-                  learning.
-                </p>
-              </div>
-            </div>
+          <div className="text-center">
+            <h2 className="font-headline text-3xl font-bold text-primary">
+              Our Mission & Values
+            </h2>
+            <p className="mx-auto mt-4 max-w-3xl text-lg text-muted-foreground">
+              We are committed to democratizing education by providing
+              world-class, affordable, and accessible learning opportunities.
+              Our mission is to empower a new generation of global leaders,
+              thinkers, and innovators from Africa and beyond.
+            </p>
+          </div>
+          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
+            {values.map((value) => (
+              <Card key={value.title} className="text-center">
+                 <CardHeader className="items-center">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent/20 text-accent">
+                    <value.icon className="h-6 w-6" />
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <h3 className="font-semibold text-xl">{value.title}</h3>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    {value.description}
+                  </p>
+                </CardContent>
+              </Card>
+            ))}
           </div>
         </section>
 
