@@ -383,3 +383,4 @@ export const newsItems = [
         content: 'Dr. Evelyn Reed, President of AIMS Qualifications, shared her vision for the future of higher education in a keynote address at the Global Education Summit. She emphasized the need for flexible, accessible, and technology-driven learning models.'
     },
 ];
+

@@ -8,30 +8,43 @@ import {
   Briefcase,
   HeartHandshake,
   Lightbulb,
+  ChevronRight,
+  GraduationCap
 } from 'lucide-react';
 import Link from 'next/link';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Student Life & Campus Experience — AIMS Qualifications',
+  description: 'Discover campus facilities, clubs, careers support, accommodation, and wellbeing services.',
+};
+
 
 const lifeSections = [
     {
-        icon: Users,
+        icon: GraduationCap,
         title: "Campus Experience",
-        description: "Immerse yourself in a vibrant and diverse community with students from over 50 countries. Our modern campus is a hub of activity and collaboration.",
+        href: "/student-life/campus",
+        description: "Immerse yourself in a vibrant and diverse community with students from over 50 countries.",
     },
     {
         icon: Briefcase,
-        title: "Internship Opportunities",
-        description: "We connect you with our network of global partners for exclusive internships, providing real-world experience to launch your career.",
+        title: "Career Services",
+        href: "/student-life/careers",
+        description: "We connect you with our network of global partners for exclusive internships and job opportunities.",
+    },
+    {
+        icon: Users,
+        title: "Clubs & Organizations",
+        href: "/student-life/clubs",
+        description: "Join clubs, attend workshops, and participate in cultural events. There's always something happening.",
     },
     {
         icon: HeartHandshake,
-        title: "Support & Guidance",
-        description: "From academic advisors to career counselors, our dedicated team is here to support you at every step of your journey.",
+        title: "Wellbeing & Support",
+        href: "/student-life/support",
+        description: "Access academic advising, counseling, and health services to ensure you thrive during your studies.",
     },
-    {
-        icon: Lightbulb,
-        title: "Student Activities",
-        description: "Join clubs, attend workshops, and participate in cultural events. There's always something happening at GlobalEduConnect.",
-    }
 ]
 
 export default function StudentLifePage() {
@@ -54,7 +67,7 @@ export default function StudentLifePage() {
                 More Than Just a Degree
               </h2>
               <p className="mt-4 text-lg text-muted-foreground">
-                At AIMS Qualifications, your education extends beyond the classroom. We provide a holistic experience designed to foster personal growth, professional development, and lifelong connections.
+                At AIMS Qualifications, your education extends beyond the classroom. We provide a holistic experience designed to foster personal growth, professional development, and lifelong connections. Explore the resources and opportunities that make our community unique.
               </p>
                <div className="mt-8">
                   <Button asChild>
@@ -79,19 +92,32 @@ export default function StudentLifePage() {
         </section>
         
         <section className="mt-24">
-            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="text-center mb-12">
+                <h2 className="font-headline text-3xl font-bold text-primary">Explore Student Life</h2>
+                <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
+                    From career support to campus clubs, discover the services and activities available to you.
+                </p>
+            </div>
+            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
                 {lifeSections.map((section) => (
-                    <Card key={section.title} className="text-center hover:shadow-lg transition-shadow">
-                        <CardHeader>
-                            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-accent/20 text-accent">
-                                <section.icon className="h-6 w-6" />
-                            </div>
-                            <CardTitle className="font-headline pt-2">{section.title}</CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                            <p className="text-muted-foreground">{section.description}</p>
-                        </CardContent>
-                    </Card>
+                    <Link href={section.href} key={section.title}>
+                        <Card className="group flex h-full flex-col transition-all hover:border-primary hover:shadow-lg">
+                            <CardHeader className="flex-row items-start gap-4">
+                                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent/20 text-accent">
+                                    <section.icon className="h-6 w-6" />
+                                </div>
+                                <div>
+                                    <CardTitle className="font-headline text-xl">{section.title}</CardTitle>
+                                    <p className="text-sm text-muted-foreground mt-1">{section.description}</p>
+                                </div>
+                            </CardHeader>
+                            <CardContent className="flex-grow flex items-end justify-end">
+                                 <div className="flex items-center text-sm font-semibold text-primary opacity-0 transition-opacity group-hover:opacity-100">
+                                    Learn More <ChevronRight className="ml-1 h-4 w-4" />
+                                </div>
+                            </CardContent>
+                        </Card>
+                    </Link>
                 ))}
             </div>
         </section>

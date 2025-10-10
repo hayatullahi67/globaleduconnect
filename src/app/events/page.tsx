@@ -1,23 +1,16 @@
 
-import Image from 'next/image';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { events } from '@/lib/data';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Calendar, MapPin } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { events } from '@/lib/data';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Calendar, MapPin, Ticket } from 'lucide-react';
 import type { Metadata } from 'next';
+import Image from 'next/image';
+import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Research & Events — AIMS Qualifications',
-  description: 'Read research outputs, register for conferences, open days and webinars.',
+  title: 'Events & Webinars — AIMS Qualifications',
+  description: 'Join our online and on-campus events, from webinars and workshops to open days and global summits.',
 };
 
 export default function EventsPage() {
@@ -31,7 +24,13 @@ export default function EventsPage() {
         </div>
       </div>
       <div className="container mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <section className="text-center">
+            <h2 className="font-headline text-3xl font-bold text-primary">Upcoming Events</h2>
+            <p className="mx-auto mt-4 max-w-3xl text-lg text-muted-foreground">
+                Connect with our community, learn from experts, and discover what makes AIMS Qualifications unique. Explore our upcoming webinars, workshops, and campus events.
+            </p>
+        </section>
+        <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {events.map((event) => {
             const image = PlaceHolderImages.find(
               (img) => img.id === event.imageId
@@ -42,7 +41,7 @@ export default function EventsPage() {
                 className="flex flex-col overflow-hidden transition-shadow duration-300 hover:shadow-xl"
               >
                 {image && (
-                  <div className="relative h-48 w-full">
+                  <div className="relative h-56 w-full">
                     <Image
                       src={image.imageUrl}
                       alt={image.description}
@@ -56,7 +55,7 @@ export default function EventsPage() {
                   <CardTitle className="font-headline text-xl">
                     {event.title}
                   </CardTitle>
-                  <div className="flex items-center gap-4 pt-2 text-sm text-muted-foreground">
+                  <div className="flex flex-col gap-2 pt-2 text-sm text-muted-foreground sm:flex-row sm:gap-4">
                     <div className="flex items-center gap-2">
                         <Calendar className="h-4 w-4" />
                         <span>{event.date}</span>
@@ -68,10 +67,12 @@ export default function EventsPage() {
                   </div>
                 </CardHeader>
                 <CardContent className="flex-grow">
-                  <p className="text-muted-foreground">{event.description}</p>
+                  <p className="text-muted-foreground line-clamp-3">{event.description}</p>
                 </CardContent>
                 <CardFooter>
-                  <Button variant="outline">Learn More</Button>
+                  <Button variant="outline" asChild>
+                    <Link href="#"><Ticket className="mr-2 h-4 w-4" />Register Now</Link>
+                  </Button>
                 </CardFooter>
               </Card>
             );

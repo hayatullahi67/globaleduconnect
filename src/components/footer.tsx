@@ -7,14 +7,16 @@ import { Button } from './ui/button';
 import { Input } from './ui/input';
 
 export function Footer() {
-  const footerLinks = [
-    { name: 'Apply Now', href: '/admissions/apply' },
-    { name: 'Events', href: '/events' },
-    { name: 'Newsroom & Careers', href: '/about/newsroom' },
-    { name: 'Contact', href: '/contact' },
-    { name: 'Privacy Policy', href: '/legal/privacy' },
-    { name: 'Terms of Service', href: '/legal/terms' },
+  const resourceLinks = [
+    { name: 'Blog', href: '/resources/blog' },
+    { name: 'Prospectus', href: '/resources/prospectus' },
+    { name: 'FAQ', href: '/resources/faq' },
   ];
+  
+  const legalLinks = [
+      { name: 'Privacy Policy', href: '/legal/privacy' },
+      { name: 'Terms of Service', href: '/legal/terms' },
+  ]
 
   return (
     <footer className="bg-secondary text-secondary-foreground">
@@ -47,7 +49,15 @@ export function Footer() {
           <div className="md:col-span-2">
             <h3 className="font-headline text-sm font-semibold tracking-wider">Resources</h3>
             <ul className="mt-4 space-y-2">
-              {footerLinks.map((link) => (
+              {resourceLinks.map((link) => (
+                <li key={link.name}>
+                  <Link href={link.href} className="text-sm text-muted-foreground hover:text-primary">
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+               <li className="pt-2"><h3 className="font-headline text-sm font-semibold tracking-wider">Legal</h3></li>
+               {legalLinks.map((link) => (
                 <li key={link.name}>
                   <Link href={link.href} className="text-sm text-muted-foreground hover:text-primary">
                     {link.name}
