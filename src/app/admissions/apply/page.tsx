@@ -1,3 +1,4 @@
+
 // For a real application, you would use react-hook-form and zod for validation
 'use client';
 import { useState } from 'react';
@@ -9,18 +10,12 @@ import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Check, CreditCard, Plane, University, User, GraduationCap, FileUp } from 'lucide-react';
 import { programs } from '@/lib/data';
-import type { Metadata } from 'next';
 
 const steps = [
   { id: 1, name: 'Personal Info', icon: User },
   { id: 2, name: 'Academic Info', icon: GraduationCap },
   { id: 3, name: 'Upload Documents', icon: FileUp },
 ];
-
-// export const metadata: Metadata = {
-//     title: 'Application Portal | AIMS Qualifications',
-//     description: 'Apply to AIMS Qualifications through our secure online portal.',
-// };
 
 export default function ApplicationPortalPage() {
   const [currentStep, setCurrentStep] = useState(1);
@@ -41,18 +36,22 @@ export default function ApplicationPortalPage() {
         <div className="container mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
             <Card>
                 <CardHeader>
-                    <nav aria-label="Progress">
+                    <CardTitle>Application Form</CardTitle>
+                    <CardDescription>
+                        Complete the form below to begin your journey with AIMS Qualifications. You can save your progress and return later.
+                    </CardDescription>
+                    <nav aria-label="Progress" className="pt-4">
                         <ol role="list" className="flex items-center">
                             {steps.map((step, stepIdx) => (
                             <li key={step.name} className="relative flex-1">
                                 <div className="flex items-center">
                                 <span className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full ${currentStep >= step.id ? 'bg-primary' : 'bg-muted'}`}>
-                                    {currentStep > step.id ? <Check className="h-6 w-6 text-white" /> : <step.icon className={`h-6 w-6 ${currentStep === step.id ? 'text-primary-foreground' : 'text-muted-foreground'}`}/>}
+                                    {currentStep > step.id ? <Check className="h-6 w-6 text-white" /> : <step.icon className={`h-6 w-6 ${currentStep === step.id ? 'text-primary' : 'text-muted-foreground'}`}/>}
                                 </span>
                                 <span className={`ml-4 text-sm font-medium ${currentStep >= step.id ? 'text-primary' : 'text-muted-foreground'}`}>{step.name}</span>
                                 </div>
                                 {stepIdx !== steps.length - 1 ? (
-                                <div className="absolute inset-0 left-5 top-4 -z-10 h-0.5 w-full bg-gray-200" aria-hidden="true" />
+                                <div className="absolute inset-0 left-5 top-4 -z-10 mt-2.5 h-0.5 w-full bg-gray-200" aria-hidden="true" />
                                 ) : null}
                             </li>
                             ))}
