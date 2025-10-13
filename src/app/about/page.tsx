@@ -72,7 +72,7 @@ export default function AboutPage() {
                     Our Vision
                   </h2>
                   <p className="mt-4 text-2xl font-light text-muted-foreground">
-                    To make international education accessible to Africans.
+                    To be the leading catalyst in making world-class international education a tangible and accessible reality for every aspiring learner across Africa.
                   </p>
                 </div>
                 {visionImage && (
@@ -109,7 +109,7 @@ export default function AboutPage() {
                     Our Mission
                   </h2>
                   <p className="mt-4 text-2xl font-light text-muted-foreground">
-                    Helping learners study, work, and live abroad affordably.
+                    We are dedicated to empowering students by providing clear and affordable pathways to study, work, and thrive abroad. Through expert guidance, financial support, and global partnerships, we turn international educational aspirations into success stories.
                   </p>
                 </div>
             </div>
