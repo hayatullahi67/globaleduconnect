@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import type { Metadata } from 'next';
-import { Target } from 'lucide-react';
+import { Target, Eye } from 'lucide-react';
 
 export const metadata: Metadata = {
     title: 'Leadership & Faculty | AIMS Qualifications',
@@ -28,6 +28,7 @@ const facultyMembers = [
 ];
 
 export default function LeadershipPage() {
+  const visionImage = PlaceHolderImages.find((img) => img.id === 'vision');
   const missionImage = PlaceHolderImages.find((img) => img.id === 'mission');
 
   return (
@@ -41,8 +42,32 @@ export default function LeadershipPage() {
       </div>
 
       <div className="container mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <section className="mb-24">
+        {/* Vision & Mission */}
+        <section className="mb-24 space-y-24">
             <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-2">
+                <div>
+                  <h2 className="font-headline text-3xl font-bold text-primary flex items-center gap-4">
+                    <Eye className="h-8 w-8 text-accent" />
+                    Our Vision
+                  </h2>
+                  <p className="mt-4 text-2xl font-light text-muted-foreground">
+                    To make international education accessible to Africans.
+                  </p>
+                </div>
+                {visionImage && (
+                    <div className="overflow-hidden rounded-lg shadow-lg">
+                        <Image
+                        src={visionImage.imageUrl}
+                        alt={visionImage.description}
+                        data-ai-hint={visionImage.imageHint}
+                        width={800}
+                        height={600}
+                        className="h-full w-full object-cover"
+                        />
+                    </div>
+                )}
+            </div>
+             <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-2">
                 <div className="order-2 md:order-1">
                   {missionImage && (
                       <div className="overflow-hidden rounded-lg shadow-lg">
