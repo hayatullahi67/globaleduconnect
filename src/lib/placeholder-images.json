@@ -13,6 +13,12 @@
       "imageHint": "student studying"
     },
     {
+      "id": "vision",
+      "description": "Students looking towards a bright future.",
+      "imageUrl": "https://images.unsplash.com/photo-1543269865-cbf427effbad?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80",
+      "imageHint": "students future"
+    },
+    {
       "id": "program-diploma",
       "description": "Professional setting for a diploma program.",
       "imageUrl": "https://images.unsplash.com/photo-1659080910808-5e2b499d9ac2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxidXNpbmVzcyUyMGRpcGxvbWF8ZW58MHx8fHwxNzU5NjUyNjk0fDA&ixlib=rb-4.1.0&q=80&w=1080",

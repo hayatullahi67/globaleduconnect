@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Check, ChevronRight, Book, Shield, Users } from 'lucide-react';
+import { Check, ChevronRight, Book, Shield, Users, Eye, Target } from 'lucide-react';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -16,6 +16,8 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   const bannerImage = PlaceHolderImages.find((img) => img.id === 'about-banner');
   const campusImage = PlaceHolderImages.find((img) => img.id === 'campus');
+  const visionImage = PlaceHolderImages.find((img) => img.id === 'vision');
+  const missionImage = PlaceHolderImages.find((img) => img.id === 'mission');
 
   const subPages = [
       { href: '/about/leadership', title: 'Leadership & Faculty' },
@@ -23,24 +25,6 @@ export default function AboutPage() {
       { href: '/about/newsroom', title: 'Newsroom & Careers' },
   ];
   
-  const values = [
-    {
-      icon: Book,
-      title: "Excellence",
-      description: "Striving for the highest standards in teaching, research, and student support.",
-    },
-    {
-      icon: Shield,
-      title: "Accessibility",
-      description: "Breaking down financial and geographical barriers to quality education.",
-    },
-    {
-      icon: Users,
-      title: "Innovation",
-      description: "Embracing technology and new teaching methodologies to enhance learning.",
-    }
-  ];
-
   return (
     <div className="bg-background">
       {bannerImage && (
@@ -79,36 +63,56 @@ export default function AboutPage() {
             </div>
         </section>
         
-        {/* Mission & Values */}
-        <section>
-          <div className="text-center">
-            <h2 className="font-headline text-3xl font-bold text-primary">
-              Our Mission & Values
-            </h2>
-            <p className="mx-auto mt-4 max-w-3xl text-lg text-muted-foreground">
-              We are committed to democratizing education by providing
-              world-class, affordable, and accessible learning opportunities.
-              Our mission is to empower a new generation of global leaders,
-              thinkers, and innovators from Africa and beyond.
-            </p>
-          </div>
-          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
-            {values.map((value) => (
-              <Card key={value.title} className="text-center">
-                 <CardHeader className="items-center">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent/20 text-accent">
-                    <value.icon className="h-6 w-6" />
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <h3 className="font-semibold text-xl">{value.title}</h3>
-                  <p className="mt-2 text-sm text-muted-foreground">
-                    {value.description}
+        {/* Vision & Mission */}
+        <section className="space-y-24">
+            <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-2">
+                <div>
+                  <h2 className="font-headline text-3xl font-bold text-primary flex items-center gap-4">
+                    <Eye className="h-8 w-8 text-accent" />
+                    Our Vision
+                  </h2>
+                  <p className="mt-4 text-2xl font-light text-muted-foreground">
+                    To make international education accessible, affordable, and achievable for every aspiring student in Africa and beyond.
                   </p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+                </div>
+                {visionImage && (
+                    <div className="overflow-hidden rounded-lg shadow-lg">
+                        <Image
+                        src={visionImage.imageUrl}
+                        alt={visionImage.description}
+                        data-ai-hint={visionImage.imageHint}
+                        width={800}
+                        height={600}
+                        className="h-full w-full object-cover"
+                        />
+                    </div>
+                )}
+            </div>
+             <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-2">
+                <div className="order-2 md:order-1">
+                  {missionImage && (
+                      <div className="overflow-hidden rounded-lg shadow-lg">
+                          <Image
+                          src={missionImage.imageUrl}
+                          alt={missionImage.description}
+                          data-ai-hint={missionImage.imageHint}
+                          width={800}
+                          height={600}
+                          className="h-full w-full object-cover"
+                          />
+                      </div>
+                  )}
+                </div>
+                <div className="order-1 md:order-2">
+                  <h2 className="font-headline text-3xl font-bold text-primary flex items-center gap-4">
+                    <Target className="h-8 w-8 text-accent" />
+                    Our Mission
+                  </h2>
+                  <p className="mt-4 text-2xl font-light text-muted-foreground">
+                    To empower learners by providing seamless pathways to study, work, and live abroad through affordable programmes, expert guidance, and strong global partnerships.
+                  </p>
+                </div>
+            </div>
         </section>
 
         {/* About Our Campus */}
