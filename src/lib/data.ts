@@ -13,6 +13,8 @@ import {
   MapPin,
   Users,
   Star,
+  FileText,
+  ShieldCheck,
 } from 'lucide-react';
 
 export type NavLink = {
@@ -227,19 +229,19 @@ export type Testimonial = {
 export const testimonials: Testimonial[] = [
   {
     name: 'Amina Okoro',
-    program: 'Online MBA',
+    program: 'Online MBA from Nigeria',
     quote: 'The flexibility of the online program allowed me to study while working full-time. The faculty is world-class, and I connected with peers from all over the globe.',
     imageId: 'testimonial-1',
   },
   {
-    name: 'Johnathan Smith',
-    program: 'BSc Computer Science',
+    name: 'David Chen',
+    program: 'BSc Computer Science from Kenya',
     quote: 'AIMS Qualifications provided me with an incredible foundation. The internship opportunities were a game-changer for my career.',
     imageId: 'testimonial-2',
   },
   {
-    name: 'Isabella Rossi',
-    program: 'MSc in Data Science',
+    name: 'Fatima Hassan',
+    program: 'MSc in Data Science from Ghana',
     quote: 'The curriculum is cutting-edge and the professors are leaders in the field. I felt challenged and supported throughout my journey.',
     imageId: 'testimonial-3',
   },
@@ -254,33 +256,33 @@ export type WhyChooseUsFeature = {
 export const whyChooseUsFeatures: WhyChooseUsFeature[] = [
   {
     icon: Globe,
-    title: 'Global Recognition',
-    description: 'Our degrees are internationally accredited, opening doors to a world of opportunities.',
+    title: 'UK Qualifications',
+    description: 'Earn a globally recognized UK qualification that is respected by employers worldwide.',
   },
   {
     icon: DollarSign,
-    title: 'Affordable Tuition',
-    description: 'We believe in accessible education, offering premium programs without the premium price tag.',
+    title: 'Affordable Fees',
+    description: 'We offer competitive tuition fees and scholarships to make education accessible.',
   },
   {
     icon: Briefcase,
-    title: 'Career-Focused Learning',
-    description: 'Gain practical skills and internship experience to accelerate your career growth.',
+    title: 'Career Advancement',
+    description: 'Our programs are designed with your career in mind, leading to tangible outcomes.',
   },
-  {
-    icon: Users,
-    title: 'Expert Faculty',
-    description: 'Learn from industry leaders and renowned academics from around the world.',
+   {
+    icon: ShieldCheck,
+    title: 'Visa & Study Support',
+    description: 'Expert guidance through the visa application process and relocation support.',
   },
   {
     icon: Laptop,
     title: 'Flexible Learning',
-    description: 'Choose between online and on-campus programs to fit your lifestyle and learning preferences.',
+    description: 'Choose between online and on-campus programs to fit your lifestyle.',
   },
   {
-    icon: HeartHandshake,
-    title: 'Diverse Community',
-    description: 'Join a vibrant and supportive network of students and alumni from over 50 countries.',
+    icon: Users,
+    title: 'Global Community',
+    description: 'Join a vibrant network of students, alumni, and faculty from across Africa and the world.',
   },
 ];
 
@@ -399,4 +401,33 @@ export const newsItems = [
         imageId: 'testimonial-1',
         content: 'Dr. Evelyn Reed, President of AIMS Qualifications, shared her vision for the future of higher education in a keynote address at the Global Education Summit. She emphasized the need for flexible, accessible, and technology-driven learning models.'
     },
+];
+
+export const visaSupportSteps = [
+    {
+        icon: FileText,
+        title: "Initial Consultation & Document Checklist",
+        description: "We start with a one-on-one session to assess your eligibility and provide a detailed checklist of all required documents."
+    },
+    {
+        icon: ShieldCheck,
+        title: "Application Review & Submission",
+        description: "Our experts meticulously review your application and supporting documents to ensure they meet the visa requirements before submission."
+    },
+    {
+        icon: Briefcase,
+        title: "Interview Preparation",
+        description: "We conduct mock interviews to prepare you for the real visa interview, providing feedback to build your confidence."
+    },
+    {
+        icon: Globe,
+        title: "Post-Arrival Support",
+        description: "Our support doesn't end once you get your visa. We help you with accommodation, airport pickup, and settling into your new life."
+    },
+];
+
+export const scholarships = [
+    { name: 'African Future Leaders Grant', amount: 'Up to 70% of tuition', eligibility: 'For exceptional students from Africa with strong leadership potential and a commitment to community development.' },
+    { name: 'Women in STEM Scholarship', amount: '$10,000', eligibility: 'Awarded to outstanding female students enrolling in Science, Technology, Engineering, and Mathematics (STEM) programmes.' },
+    { name: 'AIMS Global Achiever Award', amount: 'Full Tuition Waiver', eligibility: 'A highly competitive award for a student with a perfect academic record and a compelling personal vision.' },
 ];

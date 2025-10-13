@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 export function WhyChooseUs() {
   return (
-    <section className="py-16 md:py-24">
+    <section className="bg-secondary py-16 md:py-24">
       <div className="container mx-auto max-w-7xl">
         <div className="mb-12 text-center">
           <h2 className="font-headline text-3xl font-bold text-primary md:text-4xl">

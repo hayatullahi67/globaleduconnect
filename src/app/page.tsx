@@ -1,9 +1,9 @@
 import { Hero } from '@/components/sections/home/hero';
-import { InternshipSuccess } from '@/components/sections/home/internship-success';
-import { OurMission } from '@/components/sections/home/our-mission';
 import { PopularPrograms } from '@/components/sections/home/popular-programs';
-import { Testimonials } from '@/components/sections/home/testimonials';
 import { WhyChooseUs } from '@/components/sections/home/why-choose-us';
+import { VisaSupport } from '@/components/sections/home/visa-support';
+import { Scholarships } from '@/components/sections/home/scholarships';
+import { Testimonials } from '@/components/sections/home/testimonials';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 
@@ -13,7 +13,8 @@ export default function Home() {
       <Hero />
       <PopularPrograms />
       <WhyChooseUs />
-      <InternshipSuccess />
+      <VisaSupport />
+      <Scholarships />
       <Testimonials />
       <section className="bg-primary py-16 text-center text-primary-foreground md:py-24">
         <div className="container">
@@ -24,7 +25,10 @@ export default function Home() {
             Download our prospectus for detailed information on all our
             programmes and campus life.
           </p>
-          <div className="mt-8">
+          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:justify-center">
+            <Button asChild size="lg">
+              <Link href="/admissions/apply">Apply Now</Link>
+            </Button>
             <Button
               asChild
               size="lg"
@@ -32,6 +36,9 @@ export default function Home() {
               className="border-white text-white hover:bg-white hover:text-primary"
             >
               <Link href="/resources/prospectus">Download Prospectus</Link>
+            </Button>
+             <Button asChild size="lg" variant="secondary">
+              <Link href="/contact">Request Visa Help</Link>
             </Button>
           </div>
         </div>

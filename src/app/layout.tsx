@@ -16,11 +16,10 @@ const playfairDisplay = Playfair_Display({
   display: 'swap',
 });
 
-// This metadata will be overridden by page-specific metadata
 export const metadata: Metadata = {
   title: 'AIMS Qualifications | Transforming Future Professionals',
   description:
-    'Explore programmes, student support, admissions, events, and research at AIMS Qualifications. Apply or request our prospectus today.',
+    'Explore programmes, scholarships, visa support, and global opportunities for Africans. Advance your career with AIMS Qualifications.',
 };
 
 export default function RootLayout({
