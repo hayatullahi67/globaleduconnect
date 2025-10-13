@@ -63,7 +63,7 @@ export default function LeadershipPage() {
                     Our Mission
                   </h2>
                   <p className="mt-4 text-2xl font-light text-muted-foreground">
-                    To empower learners by providing seamless pathways to study, work, and live abroad through affordable programmes, expert guidance, and strong global partnerships.
+                    Helping learners study, work, and live abroad affordably.
                   </p>
                 </div>
             </div>
